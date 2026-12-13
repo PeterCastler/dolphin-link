@@ -7,6 +7,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+from contextlib import suppress
 from pathlib import Path
 
 
@@ -66,16 +67,22 @@ def create_link(action, destination, selection):
 def main():
     dialog = ["kdialog", "--title", "Dolphin Links"]
     try:
-        if len(sys.argv) != 3 or sys.argv[1] not in {"pick", "hardlink", "symlink"}:
-            raise ValueError("Dolphin did not provide one source file or destination folder. Try right-clicking the item directly.")
-        action, argument = sys.argv[1:]
-        path = Path(argument)
-        if not path.is_absolute():
-            raise ValueError("Choose a local file or folder in Dolphin.")
         runtime_dir = os.environ.get("XDG_RUNTIME_DIR")
         if not runtime_dir:
             raise ValueError("The desktop session did not provide a directory for saving the selection.")
         selection = Path(runtime_dir) / "dolphin-link" / "source.json"
+
+        action = sys.argv[1] if len(sys.argv) > 1 else None
+        if action == "pick":
+            # A new pick supersedes the old one even if Dolphin passes an invalid path.
+            with suppress(FileNotFoundError):
+                selection.unlink()
+
+        if len(sys.argv) != 3 or action not in {"pick", "hardlink", "symlink"}:
+            raise ValueError("Dolphin did not provide one source file or destination folder. Try right-clicking the item directly.")
+        path = Path(sys.argv[2])
+        if not path.is_absolute():
+            raise ValueError("Choose a local file or folder in Dolphin.")
         if action == "pick":
             message = pick_source(path, selection)
         else:
