@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Service
+MimeType=inode/directory;
+Actions=dolphinLinkHardlink;dolphinLinkSymlink;
+X-KDE-Protocol=file
+X-KDE-RequiredNumberOfUrls=1
+X-KDE-Priority=TopLevel
+X-KDE-Submenu=Link as
+
+[Desktop Action dolphinLinkHardlink]
+Name=Hardlink
+Icon=insert-link
+Exec=@COMMAND@ hardlink %f
+
+[Desktop Action dolphinLinkSymlink]
+Name=Symlink
+Icon=insert-link
+Exec=@COMMAND@ symlink %f

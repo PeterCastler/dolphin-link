@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Service
+MimeType=application/octet-stream;
+Actions=dolphinLinkPickSource;
+X-KDE-Protocol=file
+X-KDE-RequiredNumberOfUrls=1
+X-KDE-Priority=TopLevel
+
+[Desktop Action dolphinLinkPickSource]
+Name=Pick source
+Icon=insert-link
+Exec=@COMMAND@ pick %f
